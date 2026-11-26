@@ -1,4 +1,4 @@
-// Mobile Participant Controller: Canvas Downscaling & Atomic Upload
+// Mobile Participant Controller: Canvas Downscaling & Atomic Upload (PL)
 (() => {
   const STORAGE_KEY_TOKEN = 'lego_client_token';
   const STORAGE_KEY_NICKNAME = 'lego_nickname';
@@ -54,7 +54,7 @@
     try {
       bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
     } catch {
-      // Fallback for older browsers
+      // Fallback
       const url = URL.createObjectURL(file);
       const img = new Image();
       await new Promise((res, rej) => {
@@ -114,7 +114,7 @@
 
       checkSubmitReady();
     } catch (err) {
-      alert('Failed to process image. Please try another photo.');
+      alert('Nie udało się przetworzyć zdjęcia. Wybierz inne zdjęcie.');
       console.error(err);
     } finally {
       compressionIndicator.classList.add('hidden');
@@ -147,7 +147,7 @@
   async function joinLobby() {
     const entered = nicknameInput.value.trim();
     if (!entered) {
-      alert('Please enter a nickname!');
+      alert('Wpisz swój pseudonim!');
       return;
     }
 
@@ -165,7 +165,7 @@
       stepJoin.classList.remove('active');
       stepBuild.classList.add('active');
     } catch (err) {
-      alert('Failed to join round. Are you on the same Wi-Fi?');
+      alert('Nie udało się dołączyć. Czy Twój telefon jest w tej samej sieci Wi-Fi?');
     }
   }
 
@@ -192,14 +192,14 @@
 
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.error || 'Upload failed');
+        throw new Error(err.error || 'Błąd przesyłania');
       }
 
       submittedBadgeBox.classList.remove('hidden');
-      btnSubmitBuild.textContent = '🔄 Update / Resubmit Build';
+      btnSubmitBuild.textContent = '🔄 Zaktualizuj / Prześlij ponownie';
       btnSubmitBuild.disabled = false;
     } catch (err) {
-      alert(err.message || 'Submission failed');
+      alert(err.message || 'Wystąpił błąd przy przesyłaniu');
       btnSubmitBuild.disabled = false;
     } finally {
       compressionIndicator.classList.add('hidden');
@@ -214,7 +214,7 @@
         const event = JSON.parse(e.data);
         if (event.type === 'ROUND_STATE_CHANGED') {
           activeRoundState = event.payload.state;
-          currentChallengePrompt.textContent = event.payload.prompt || 'Waiting for prompt...';
+          currentChallengePrompt.textContent = event.payload.prompt || 'Czekamy na wyzwanie...';
 
           if (activeRoundState === 'BUILDING') {
             lockedAlertBox.classList.add('hidden');
@@ -230,7 +230,7 @@
           }
         }
       } catch (err) {
-        console.error('SSE Error', err);
+        console.error('Błąd SSE', err);
       }
     };
   }
@@ -240,7 +240,7 @@
       const res = await fetch('/api/round');
       const data = await res.json();
       activeRoundState = data.state;
-      currentChallengePrompt.textContent = data.prompt || 'Waiting for host to start...';
+      currentChallengePrompt.textContent = data.prompt || 'Czekamy na rozpoczęcie przez prowadzącego...';
 
       if (nickname) {
         updatePlayerBadge();

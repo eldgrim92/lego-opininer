@@ -71,7 +71,7 @@ describe('RoundStateManager', () => {
     // Over 2 photos throws error
     expect(() => {
       state.saveSubmission('token-1', 'Alice', [fakePhoto1, fakePhoto2, fakePhoto3]);
-    }).toThrow('Maximum of 2 photos allowed');
+    }).toThrow('Maksymalnie 2 zdjęcia dozwolone na uczestnika');
   });
 
   it('idempotently replaces previous photos on resubmission', () => {
@@ -98,7 +98,7 @@ describe('RoundStateManager', () => {
     expect(state.getState()).toBe('LOBBY');
     expect(() => {
       state.saveSubmission('token-1', 'Charlie', ['fake.jpg']);
-    }).toThrow('Round is not currently accepting submissions');
+    }).toThrow('Runda nie przyjmuje obecnie zgłoszeń');
   });
 
   it('handles evaluation state transitions and reset', () => {

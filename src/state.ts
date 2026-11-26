@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import type {
   RoundState,
   ParticipantRecord,
@@ -23,7 +22,7 @@ export class RoundStateManager {
     this.roundId = `round-${Date.now()}`;
     this.state = 'LOBBY';
     this.prompt = '';
-    this.language = 'en';
+    this.language = 'pl';
     this.participants = new Map();
     this.evaluationResult = null;
     this.ensureUploadsDir();
@@ -61,9 +60,9 @@ export class RoundStateManager {
     return this.evaluationResult;
   }
 
-  public startRound(prompt: string, language: string = 'en'): void {
+  public startRound(prompt: string, language: string = 'pl'): void {
     this.prompt = prompt.trim();
-    this.language = language.trim() || 'en';
+    this.language = language.trim() || 'pl';
     this.state = 'BUILDING';
     this.evaluationResult = null;
   }
@@ -73,7 +72,7 @@ export class RoundStateManager {
   }
 
   public registerParticipant(clientToken: string, requestedNickname: string): { nickname: string; isNew: boolean } {
-    const trimmed = requestedNickname.trim() || 'Builder';
+    const trimmed = requestedNickname.trim() || 'Budowniczy';
     const existing = this.participants.get(clientToken);
 
     if (existing) {
@@ -121,11 +120,11 @@ export class RoundStateManager {
     newPhotoPaths: string[]
   ): ParticipantRecord {
     if (!this.canAcceptSubmissions()) {
-      throw new Error('Round is not currently accepting submissions');
+      throw new Error('Runda nie przyjmuje obecnie zgłoszeń');
     }
 
     if (newPhotoPaths.length > 2) {
-      throw new Error('Maximum of 2 photos allowed per participant');
+      throw new Error('Maksymalnie 2 zdjęcia dozwolone na uczestnika');
     }
 
     let record = this.participants.get(clientToken);
@@ -175,7 +174,7 @@ export class RoundStateManager {
 
   public setEvaluating(): void {
     if (this.state !== 'BUILDING') {
-      throw new Error(`Cannot start evaluation from state ${this.state}`);
+      throw new Error(`Nie można rozpocząć oceniania ze stanu ${this.state}`);
     }
     this.state = 'EVALUATING';
   }
@@ -208,7 +207,7 @@ export class RoundStateManager {
     this.roundId = `round-${Date.now()}`;
     this.state = 'LOBBY';
     this.prompt = '';
-    this.language = 'en';
+    this.language = 'pl';
     this.participants.clear();
     this.evaluationResult = null;
   }
@@ -217,7 +216,8 @@ export class RoundStateManager {
     const participantList = Array.from(this.participants.values()).map(p => ({
       nickname: p.nickname,
       photoCount: p.photoPaths.length,
-      submitted: p.submitted
+      submitted: p.submitted,
+      photoUrls: p.photoPaths.map(pth => `/uploads/${path.basename(pth)}`)
     }));
 
     return {

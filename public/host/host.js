@@ -1,4 +1,4 @@
-// Host Display Controller & Web Speech Narration Engine
+// Host Display Controller & Web Speech Narration Engine (PL)
 (() => {
   let roundData = null;
   let activeEventSource = null;
@@ -10,12 +10,12 @@
   let pauseSpeech = false;
 
   const quips = [
-    'Scanning brick clutch power & interlocking tension...',
-    'Analyzing color harmony and architectural balance...',
-    'Detecting illegal building techniques...',
-    'Consulting Master Builders in the LEGO vault...',
-    'Weighing creativity against gravity defying ambition...',
-    'Synthesizing final superlatives and winner laurels...'
+    'Badanie siły łączenia klocków i stabilności konstrukcji...',
+    'Analizowanie harmonii kolorów i pomysłowości architektonicznej...',
+    'Weryfikowanie czy nie użyto nielegalnych technik LEGO...',
+    'Konsultowanie z Mistrzami Konstrukcji w skarbcu klocków...',
+    'Ocenianie odwagi inżynieryjnej i fantazji twórczej...',
+    'Przygotowywanie wyróżnień i wybór wielkiego mistrza...'
   ];
   let quipInterval = null;
 
@@ -72,22 +72,28 @@
   const btnPauseSpeech = document.getElementById('btn-pause-speech');
   const btnReplaySpeech = document.getElementById('btn-replay-speech');
 
-  // Initialize Voices
+  // Initialize Voices with Polish preference
   function initVoices() {
     if (!('speechSynthesis' in window)) return;
     availableVoices = window.speechSynthesis.getVoices();
     voiceSelect.innerHTML = '';
 
+    let polishVoiceIndex = -1;
+
     availableVoices.forEach((v, index) => {
       const opt = document.createElement('option');
       opt.value = index;
       opt.textContent = `${v.name} (${v.lang})`;
-      // Default to English or local language
-      if (v.lang.startsWith('en') && !voiceSelect.value) {
-        opt.selected = true;
+
+      if (v.lang.startsWith('pl') || v.lang.toLowerCase().includes('polish')) {
+        if (polishVoiceIndex === -1) polishVoiceIndex = index;
       }
       voiceSelect.appendChild(opt);
     });
+
+    if (polishVoiceIndex !== -1) {
+      voiceSelect.selectedIndex = polishVoiceIndex;
+    }
   }
 
   if ('speechSynthesis' in window) {
@@ -96,9 +102,9 @@
   }
 
   function getSelectedLanguageCode() {
-    if (availableVoices.length === 0 || !voiceSelect.value) return 'en';
+    if (availableVoices.length === 0 || !voiceSelect.value) return 'pl';
     const voice = availableVoices[Number(voiceSelect.value)];
-    return voice ? voice.lang.slice(0, 2) : 'en';
+    return voice ? voice.lang.slice(0, 2) : 'pl';
   }
 
   function getSelectedVoice() {
@@ -114,7 +120,7 @@
       roundData = data;
       renderCurrentState();
     } catch (err) {
-      console.error('Failed to fetch round status', err);
+      console.error('Błąd pobierania stanu rundy', err);
     }
   }
 
@@ -128,12 +134,12 @@
         const event = JSON.parse(e.data);
         handleServerEvent(event);
       } catch (err) {
-        console.error('Failed to parse SSE event', err);
+        console.error('Błąd parsowania zdarzenia SSE', err);
       }
     };
 
     activeEventSource.onerror = () => {
-      console.warn('SSE connection interrupted, retrying in 3s...');
+      console.warn('Połączenie SSE przerwane, ponawianie za 3s...');
     };
   }
 
@@ -148,9 +154,6 @@
         break;
 
       case 'PARTICIPANT_JOINED':
-        fetchRoundStatus();
-        break;
-
       case 'PARTICIPANT_UPDATED':
         fetchRoundStatus();
         break;
@@ -181,7 +184,15 @@
   function renderCurrentState() {
     if (!roundData) return;
 
-    stateBadge.textContent = roundData.state;
+    const polishStateNames = {
+      LOBBY: 'POCZEKALNIA',
+      BUILDING: 'BUDOWANIE',
+      EVALUATING: 'OCENIANIE',
+      RESULTS_READY: 'WERDYKT GOTOWY',
+      SHOWCASE: 'CEREMONIA'
+    };
+
+    stateBadge.textContent = polishStateNames[roundData.state] || roundData.state;
     stateBadge.className = `stage-badge badge-${roundData.state.toLowerCase()}`;
 
     // Update QR Code and join text
@@ -214,7 +225,7 @@
       case 'RESULTS_READY':
         showView('view-results-ready');
         resultsReadySummary.textContent =
-          roundData.evaluationResult?.roundSummary || 'AI evaluation complete.';
+          roundData.evaluationResult?.roundSummary || 'Ocena AI zakończona sukcesem!';
         break;
 
       case 'SHOWCASE':
@@ -230,7 +241,7 @@
   function renderLobbyParticipants() {
     lobbyParticipantsList.innerHTML = '';
     if (!roundData.participants || roundData.participants.length === 0) {
-      lobbyParticipantsList.innerHTML = '<span class="empty-hint">Waiting for builders to scan the QR code...</span>';
+      lobbyParticipantsList.innerHTML = '<span class="empty-hint">Czekamy, aż pierwsi budowniczowie zeskanują kod QR...</span>';
       return;
     }
 
@@ -254,7 +265,7 @@
       card.innerHTML = `
         <div class="card-icon">${p.submitted ? '✅' : '🔨'}</div>
         <div class="card-title">${p.nickname}</div>
-        <div class="card-status">${p.submitted ? `${p.photoCount}/2 photos ready` : 'Building creation...'}</div>
+        <div class="card-status">${p.submitted ? `${p.photoCount}/2 zdjęcia gotowe` : 'Buduje model...'}</div>
       `;
       buildersStatusGrid.appendChild(card);
     });
@@ -283,7 +294,7 @@
 
   function showDeliberationError(msg) {
     evaluationErrorBox.classList.remove('hidden');
-    evaluationErrorMsg.textContent = msg || 'Failed to complete evaluation.';
+    evaluationErrorMsg.textContent = msg || 'Wystąpił błąd podczas oceniania.';
   }
 
   // Web Speech Narration Engine with Intl.Segmenter & 300ms pause
@@ -334,7 +345,7 @@
       utterance.pitch = 1.0;
 
       utterance.onend = () => {
-        // Natural 300ms emcee breath pause
+        // Natural 300ms pause
         setTimeout(() => {
           if (!pauseSpeech) {
             playNextChunk();
@@ -343,7 +354,7 @@
       };
 
       utterance.onerror = err => {
-        console.warn('Speech chunk error', err);
+        console.warn('Błąd odtwarzania mowy', err);
         playNextChunk();
       };
 
@@ -361,7 +372,7 @@
     championOverlay.classList.add('hidden');
     const critique = critiques[index];
 
-    showcaseStepIndicator.textContent = `Builder ${index + 1} of ${critiques.length}`;
+    showcaseStepIndicator.textContent = `Budowniczy ${index + 1} z ${critiques.length}`;
     showcaseNickname.textContent = critique.nickname;
     showcaseSuperlative.textContent = `🎖️ ${critique.humorousSuperlative}`;
     showcaseHighlights.textContent = critique.creativeHighlights;
@@ -373,25 +384,23 @@
       showcaseStrengths.appendChild(li);
     });
 
-    // Find and render photos
+    // Render photos
     showcasePhotos.innerHTML = '';
-    // Look up participant in roundData to get photos
     const participant = (roundData.participants || []).find(
       p => p.nickname.toLowerCase() === critique.nickname.toLowerCase()
     );
 
-    // Photos will be fetched from server status
-    fetch(`/api/round`)
-      .then(r => r.json())
-      .then(freshData => {
-        const fullParticipant = freshData.participants?.find(
-          p => p.nickname.toLowerCase() === critique.nickname.toLowerCase()
-        );
-        // We will query server submissions
+    if (participant && participant.photoUrls && participant.photoUrls.length > 0) {
+      participant.photoUrls.forEach(url => {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = critique.nickname;
+        showcasePhotos.appendChild(img);
       });
+    }
 
     // Render speech narration
-    const narrativeText = `${critique.nickname}! ${critique.creativeHighlights} Awarded the superlative: ${critique.humorousSuperlative}!`;
+    const narrativeText = `${critique.nickname}! ${critique.creativeHighlights} Zdobywa tytuł: ${critique.humorousSuperlative}!`;
     speakNarrative(narrativeText);
   }
 
@@ -402,21 +411,38 @@
     const winner = roundData.evaluationResult?.winner;
     if (!winner) return;
 
-    championAwardTitle.textContent = winner.awardTitle || 'GRAND MASTER BUILDER';
+    championAwardTitle.textContent = winner.awardTitle || 'WIELKI MISTRZ KONSTRUKCJI';
     championNickname.textContent = winner.nickname;
     championReason.textContent = winner.winningReason;
+
+    // Render winner photos
+    championPhotoContainer.innerHTML = '';
+    const winnerParticipant = (roundData.participants || []).find(
+      p => p.nickname.toLowerCase() === winner.nickname.toLowerCase()
+    );
+    if (winnerParticipant && winnerParticipant.photoUrls) {
+      winnerParticipant.photoUrls.forEach(url => {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = winner.nickname;
+        img.style.maxHeight = '240px';
+        img.style.borderRadius = '10px';
+        img.style.margin = '0.5rem';
+        championPhotoContainer.appendChild(img);
+      });
+    }
 
     // Confetti effect
     createConfetti();
 
-    const champSpeech = `And the Grand Champion of this round is ${winner.nickname}! Awarded the title of ${winner.awardTitle}! ${winner.winningReason}`;
+    const champSpeech = `A Wielkim Mistrzem tej rundy zostaje ${winner.nickname}! Otrzymuje tytuł: ${winner.awardTitle}! ${winner.winningReason}`;
     speakNarrative(champSpeech);
   }
 
   function createConfetti() {
     const zone = document.getElementById('confetti-zone');
     zone.innerHTML = '';
-    const colors = ['#f59e0b', '#ef4444', '#3b82f6', '#10b981', '#ec4899', '#8b5cf6'];
+    const colors = ['#facc15', '#ef4444', '#3b82f6', '#10b981', '#ec4899', '#8b5cf6'];
     for (let i = 0; i < 70; i++) {
       const c = document.createElement('div');
       c.className = 'confetti-piece';
@@ -434,14 +460,14 @@
       const data = await res.json();
       promptInput.value = data.prompt;
     } catch {
-      promptInput.value = 'A futuristic space rover exploring volcanic terrain';
+      promptInput.value = 'Futurystyczny łazik eksplorujący wulkaniczną planetę';
     }
   });
 
   btnStart.addEventListener('click', async () => {
     const prompt = promptInput.value.trim();
     if (!prompt) {
-      alert('Please enter or roll a challenge prompt first!');
+      alert('Najpierw wpisz lub wylosuj wyzwanie!');
       return;
     }
     const lang = getSelectedLanguageCode();
@@ -461,7 +487,7 @@
     });
     if (!res.ok) {
       const err = await res.json();
-      alert(err.error || 'Cannot evaluate round yet.');
+      alert(err.error || 'Nie można jeszcze rozpocząć oceniania.');
     }
   });
 
@@ -476,7 +502,6 @@
   });
 
   btnBeginCeremony.addEventListener('click', () => {
-    // Synchronous click satisfies audio autoplay
     roundData.state = 'SHOWCASE';
     renderCurrentState();
   });
@@ -503,7 +528,7 @@
   });
 
   btnReset.addEventListener('click', async () => {
-    if (confirm('Are you sure you want to reset the round? All builds will be cleared.')) {
+    if (confirm('Czy na pewno chcesz zresetować rundę? Wszystkie nadesłane budowle zostaną usunięte.')) {
       window.speechSynthesis.cancel();
       await fetch('/api/round/reset', { method: 'POST' });
     }

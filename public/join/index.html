@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Lego-Opininer — Builder Controller</title>
+  <title>Lego-Opininer — Panel Budowniczego</title>
   <link rel="stylesheet" href="/join/join.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,43 +15,43 @@
       <span class="logo">🧱</span>
       <span class="title">Lego-Opininer</span>
     </div>
-    <span id="player-badge" class="player-badge">Not Joined</span>
+    <span id="player-badge" class="player-badge">Niedołączony</span>
   </header>
 
   <main class="mobile-container">
     <!-- STEP 1: JOIN LOBBY / NICKNAME -->
     <section id="step-join" class="mobile-card step-panel active">
-      <h2>👋 Join the Arena</h2>
-      <p class="instruction">Enter your builder nickname to connect to the current competition:</p>
+      <h2>👋 Dołącz do rywalizacji</h2>
+      <p class="instruction">Wpisz swój pseudonim budowniczego, aby połączyć się z konkursem:</p>
       
       <div class="form-group">
-        <label for="nickname-input">Builder Nickname</label>
-        <input type="text" id="nickname-input" placeholder="e.g. BrickMaster99" maxlength="20" autocomplete="nickname">
+        <label for="nickname-input">Twój Pseudonim</label>
+        <input type="text" id="nickname-input" placeholder="np. MistrzKlocków99" maxlength="20" autocomplete="nickname">
       </div>
 
-      <button id="btn-join-game" class="btn btn-primary btn-block">🚀 Join Competition</button>
+      <button id="btn-join-game" class="btn btn-primary btn-block">🚀 Dołącz do gry</button>
     </section>
 
     <!-- STEP 2: BUILD & CAPTURE -->
     <section id="step-build" class="mobile-card step-panel">
       <div class="prompt-banner">
-        <span class="label">CURRENT CHALLENGE:</span>
-        <h3 id="current-challenge-prompt">Waiting for host to start...</h3>
+        <span class="label">AKTUALNE WYZWANIE:</span>
+        <h3 id="current-challenge-prompt">Czekamy na rozpoczęcie przez prowadzącego...</h3>
       </div>
 
       <div class="slots-container">
         <!-- Photo Slot 1 -->
         <div class="photo-slot" id="slot-1">
           <div class="slot-header">
-            <span class="slot-title">📸 Photo 1: Overview Angle</span>
-            <button class="btn-clear hidden" id="btn-clear-1">✕ Remove</button>
+            <span class="slot-title">📸 Zdjęcie 1: Cała budowla</span>
+            <button class="btn-clear hidden" id="btn-clear-1">✕ Usuń</button>
           </div>
           <div class="slot-body">
             <div class="upload-trigger" id="trigger-1">
               <span class="upload-icon">📷</span>
-              <span class="upload-label">Take or Choose Photo</span>
+              <span class="upload-label">Zrób lub wybierz zdjęcie</span>
             </div>
-            <img class="preview-img hidden" id="preview-1" alt="Photo 1 Preview">
+            <img class="preview-img hidden" id="preview-1" alt="Podgląd zdjęcia 1">
             <input type="file" id="file-input-1" accept="image/*" class="hidden-input">
           </div>
         </div>
@@ -59,39 +59,39 @@
         <!-- Photo Slot 2 -->
         <div class="photo-slot" id="slot-2">
           <div class="slot-header">
-            <span class="slot-title">🔍 Photo 2: Detail Close-Up</span>
-            <button class="btn-clear hidden" id="btn-clear-2">✕ Remove</button>
+            <span class="slot-title">🔍 Zdjęcie 2: Zbliżenie na detal</span>
+            <button class="btn-clear hidden" id="btn-clear-2">✕ Usuń</button>
           </div>
           <div class="slot-body">
             <div class="upload-trigger" id="trigger-2">
               <span class="upload-icon">📷</span>
-              <span class="upload-label">Take or Choose Photo</span>
+              <span class="upload-label">Zrób lub wybierz zdjęcie</span>
             </div>
-            <img class="preview-img hidden" id="preview-2" alt="Photo 2 Preview">
+            <img class="preview-img hidden" id="preview-2" alt="Podgląd zdjęcia 2">
             <input type="file" id="file-input-2" accept="image/*" class="hidden-input">
           </div>
         </div>
       </div>
 
       <div class="submit-section">
-        <button id="btn-submit-build" class="btn btn-success btn-block" disabled>📤 Submit My Creation</button>
+        <button id="btn-submit-build" class="btn btn-success btn-block" disabled>📤 Prześlij moją budowlę</button>
         <div id="compression-indicator" class="compression-status hidden">
-          <span class="spinner">⚙️</span> Compressing photos in browser...
+          <span class="spinner">⚙️</span> Optymalizacja zdjęć w telefonie...
         </div>
       </div>
 
       <!-- SUCCESS SUBMITTED BADGE -->
       <div id="submitted-badge-box" class="submitted-confirmation hidden">
         <span class="check-icon">🎉</span>
-        <h3>Build Submitted!</h3>
-        <p>Your photos are safely with the host. You can retake and resubmit anytime before evaluation starts!</p>
+        <h3>Budowla przesłana!</h3>
+        <p>Twoje zdjęcia są bezpiecznie zapisane u prowadzącego. Możesz je zmienić przed startem oceniania!</p>
       </div>
 
       <!-- ROUND LOCKED ALERT -->
       <div id="locked-alert-box" class="locked-alert hidden">
         <span class="lock-icon">🔒</span>
-        <h3>Submissions Locked!</h3>
-        <p>Gemini AI is evaluating creations. Watch the main TV screen for the awards ceremony!</p>
+        <h3>Zgłoszenia zablokowane!</h3>
+        <p>Sztuczna inteligencja Gemini ocenia budowle. Spójrz na główny ekran na ceremonię nagród!</p>
       </div>
     </section>
   </main>

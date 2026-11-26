@@ -81,6 +81,7 @@ export interface RoundStatusResponse {
     nickname: string;
     photoCount: number;
     submitted: boolean;
+    photoUrls: string[];
   }>;
   joinUrl: string;
   qrDataUrl: string;
