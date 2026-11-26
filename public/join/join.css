@@ -42,7 +42,10 @@ body.join-body {
   gap: 0.5rem;
 }
 
-.logo { font-size: 1.5rem; }
+.logo {
+  font-size: 1.5rem;
+}
+
 .title {
   font-family: 'Fredoka', cursive;
   font-size: 1.25rem;
@@ -151,9 +154,20 @@ body.join-body {
   width: 100%;
 }
 
-.btn-primary { background-color: var(--accent-lego-blue); color: #fff; }
-.btn-success { background-color: var(--accent-lego-green); color: #fff; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary {
+  background-color: var(--accent-lego-blue);
+  color: #fff;
+}
+
+.btn-success {
+  background-color: var(--accent-lego-green);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 /* STEP BUILD */
 .prompt-banner {
@@ -178,74 +192,227 @@ body.join-body {
   color: #fff;
 }
 
-.slots-container {
+/* SUBMISSIONS BAR */
+.submissions-bar {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.submissions-bar-header {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.submissions-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.btn-tab-new {
+  background-color: rgba(59, 130, 246, 0.15);
+  border: 1px dashed var(--accent-lego-blue);
+  color: var(--accent-lego-blue);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-tab-new:hover {
+  background-color: var(--accent-lego-blue);
+  color: #fff;
+}
+
+.submissions-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.submission-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.submission-tab.active {
+  border-color: var(--accent-lego-yellow);
+  background-color: rgba(250, 204, 21, 0.15);
+  color: #fff;
+}
+
+.submission-tab.submitted-tab {
+  border-left: 3px solid var(--accent-lego-green);
+}
+
+.builder-name-group {
+  margin-bottom: 1.25rem;
+}
+
+/* GALLERY SECTION */
+.gallery-section {
   margin-bottom: 1.5rem;
 }
 
-.photo-slot {
-  background-color: var(--bg-primary);
-  border: 2px dashed var(--border-subtle);
-  border-radius: 12px;
-  padding: 1rem;
-}
-
-.slot-header {
+.gallery-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.75rem;
 }
 
-.slot-title {
-  font-size: 0.9rem;
-  font-weight: 600;
+.gallery-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.photo-count-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-lego-yellow);
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.photo-card {
+  position: relative;
+  aspect-ratio: 1;
+  background-color: var(--bg-primary);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.photo-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-remove-thumb {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.photo-add-card {
+  aspect-ratio: 1;
+  background-color: var(--bg-primary);
+  border: 2px dashed var(--accent-lego-blue);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.photo-add-card:active {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.photo-add-card .upload-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.photo-add-card .upload-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-lego-blue);
+}
+
+.photo-add-card .upload-hint {
+  font-size: 0.7rem;
   color: var(--text-secondary);
 }
 
-.btn-clear {
+.submit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-sm {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn-danger-text {
   background: none;
   border: none;
   color: var(--accent-lego-red);
   font-size: 0.85rem;
-  font-weight: 600;
   cursor: pointer;
+  padding: 0.5rem;
+  text-decoration: underline;
 }
 
-.slot-body {
-  min-height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 8px;
-  position: relative;
+.new-build-prompt-box {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(16, 185, 129, 0.3);
 }
 
-.upload-trigger {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  padding: 1.5rem;
-  width: 100%;
+.new-build-prompt-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
 }
 
-.upload-icon { font-size: 2.25rem; }
-.upload-label { font-size: 0.95rem; font-weight: 600; color: var(--accent-lego-blue); }
-
-.preview-img {
-  width: 100%;
-  max-height: 220px;
-  object-fit: cover;
-  border-radius: 8px;
+.hidden-input {
+  display: none;
 }
 
-.hidden-input { display: none; }
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 .compression-status {
   margin-top: 0.75rem;
@@ -263,7 +430,12 @@ body.join-body {
   text-align: center;
 }
 
-.check-icon, .lock-icon { font-size: 2.25rem; display: block; margin-bottom: 0.25rem; }
+.check-icon,
+.lock-icon {
+  font-size: 2.25rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
 
 .locked-alert {
   margin-top: 1.25rem;

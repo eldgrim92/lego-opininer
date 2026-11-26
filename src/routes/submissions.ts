@@ -49,7 +49,7 @@ export const submissionRoutes: FastifyPluginAsync<SubmissionRoutesOptions> = asy
     }
   );
 
-  // POST /api/submissions - Multipart photo upload (max 2 images)
+  // POST /api/submissions - Multipart photo upload (max 5 images)
   fastify.post('/api/submissions', async (req, reply) => {
     if (!stateManager.canAcceptSubmissions()) {
       return reply.code(423).send({
@@ -71,7 +71,7 @@ export const submissionRoutes: FastifyPluginAsync<SubmissionRoutesOptions> = asy
             nickname = String(part.value || '').trim();
           }
         } else if (part.type === 'file') {
-          if (uploadedFilePaths.length >= 2) {
+          if (uploadedFilePaths.length >= 5) {
             // Drain remaining file to avoid unhandled stream error
             part.file.resume();
             continue;
@@ -140,4 +140,47 @@ export const submissionRoutes: FastifyPluginAsync<SubmissionRoutesOptions> = asy
       return reply.code(500).send({ error: err.message || 'Failed to process submission' });
     }
   });
+
+  // GET /api/submissions/:clientToken - Fetch current submission status for a token
+  fastify.get<{ Params: { clientToken: string } }>(
+    '/api/submissions/:clientToken',
+    async (req, reply) => {
+      const { clientToken } = req.params;
+      const participant = stateManager.getParticipant(clientToken);
+      if (!participant) {
+        return reply.code(404).send({ error: 'Nie znaleziono uczestnika' });
+      }
+      return {
+        nickname: participant.nickname,
+        photoCount: participant.photoPaths.length,
+        submitted: participant.submitted,
+        photoUrls: participant.photoPaths.map(pth => `/uploads/${path.basename(pth)}`)
+      };
+    }
+  );
+
+  // DELETE /api/submissions - Withdraw or delete a participant's submission
+  fastify.delete<{ Body: { clientToken: string } }>(
+    '/api/submissions',
+    async (req, reply) => {
+      const { clientToken } = req.body || {};
+      if (!clientToken) {
+        return reply.code(400).send({ error: 'clientToken is required' });
+      }
+      const participant = stateManager.getParticipant(clientToken);
+      const nick = participant?.nickname || 'Budowniczy';
+      const removed = stateManager.removeSubmission(clientToken);
+      if (removed) {
+        sseManager.broadcast({
+          type: 'PARTICIPANT_UPDATED',
+          payload: {
+            nickname: nick,
+            photoCount: 0,
+            submitted: false
+          }
+        });
+      }
+      return { success: removed };
+    }
+  );
 };

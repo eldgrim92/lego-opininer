@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -7,8 +8,11 @@
   <link rel="stylesheet" href="/join/join.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 </head>
+
 <body class="join-body">
   <header class="mobile-header">
     <div class="brand">
@@ -23,7 +27,7 @@
     <section id="step-join" class="mobile-card step-panel active">
       <h2>👋 Dołącz do rywalizacji</h2>
       <p class="instruction">Wpisz swój pseudonim budowniczego, aby połączyć się z konkursem:</p>
-      
+
       <div class="form-group">
         <label for="nickname-input">Twój Pseudonim</label>
         <input type="text" id="nickname-input" placeholder="np. MistrzKlocków99" maxlength="20" autocomplete="nickname">
@@ -34,47 +38,53 @@
 
     <!-- STEP 2: BUILD & CAPTURE -->
     <section id="step-build" class="mobile-card step-panel">
+      <!-- Device Multi-Submission Bar -->
+      <div id="submissions-bar" class="submissions-bar">
+        <div class="submissions-bar-header">
+          <span class="submissions-label">Zgłoszenia z tego telefonu:</span>
+          <button id="btn-add-different-build" class="btn-tab-new"
+            title="Zgłoś kolejną budowlę od innej osoby lub inny model">➕ Nowe zgłoszenie</button>
+        </div>
+        <div id="submissions-tabs" class="submissions-tabs">
+          <!-- Dynamic build tabs inserted here -->
+        </div>
+      </div>
+
       <div class="prompt-banner">
         <span class="label">AKTUALNE WYZWANIE:</span>
         <h3 id="current-challenge-prompt">Czekamy na rozpoczęcie przez prowadzącego...</h3>
       </div>
 
-      <div class="slots-container">
-        <!-- Photo Slot 1 -->
-        <div class="photo-slot" id="slot-1">
-          <div class="slot-header">
-            <span class="slot-title">📸 Zdjęcie 1: Cała budowla</span>
-            <button class="btn-clear hidden" id="btn-clear-1">✕ Usuń</button>
-          </div>
-          <div class="slot-body">
-            <div class="upload-trigger" id="trigger-1">
-              <span class="upload-icon">📷</span>
-              <span class="upload-label">Zrób lub wybierz zdjęcie</span>
-            </div>
-            <img class="preview-img hidden" id="preview-1" alt="Podgląd zdjęcia 1">
-            <input type="file" id="file-input-1" accept="image/*" class="hidden-input">
-          </div>
+      <!-- Current Builder Nickname for this submission -->
+      <div class="form-group builder-name-group">
+        <label for="build-nickname-input">Pseudonim dla tej budowli</label>
+        <input type="text" id="build-nickname-input" placeholder="np. MistrzKlocków" maxlength="20">
+      </div>
+
+      <!-- Dynamic Photo Gallery Grid (1-5 photos) -->
+      <div class="gallery-section">
+        <div class="gallery-header">
+          <span class="gallery-title">📸 Zdjęcia budowli (max 5)</span>
+          <span id="photo-count-badge" class="photo-count-badge">0 / 5</span>
         </div>
 
-        <!-- Photo Slot 2 -->
-        <div class="photo-slot" id="slot-2">
-          <div class="slot-header">
-            <span class="slot-title">🔍 Zdjęcie 2: Zbliżenie na detal</span>
-            <button class="btn-clear hidden" id="btn-clear-2">✕ Usuń</button>
-          </div>
-          <div class="slot-body">
-            <div class="upload-trigger" id="trigger-2">
-              <span class="upload-icon">📷</span>
-              <span class="upload-label">Zrób lub wybierz zdjęcie</span>
-            </div>
-            <img class="preview-img hidden" id="preview-2" alt="Podgląd zdjęcia 2">
-            <input type="file" id="file-input-2" accept="image/*" class="hidden-input">
+        <div id="photos-grid" class="photos-grid">
+          <!-- Dynamic thumbnails rendered here -->
+          <div class="photo-add-card" id="trigger-add-photo">
+            <span class="upload-icon">📷</span>
+            <span class="upload-label">+ Dodaj zdjęcia</span>
+            <span class="upload-hint">aparat lub pliki</span>
           </div>
         </div>
+        <input type="file" id="file-input-multi" accept="image/*" multiple class="hidden-input">
       </div>
 
       <div class="submit-section">
-        <button id="btn-submit-build" class="btn btn-success btn-block" disabled>📤 Prześlij moją budowlę</button>
+        <button id="btn-submit-build" class="btn btn-success btn-block" disabled>📤 Prześlij tę budowlę</button>
+        <button id="btn-submit-as-new" class="btn btn-primary btn-block hidden">➕ Prześlij jako NOWĄ (osobną)
+          budowlę</button>
+        <button id="btn-delete-submission" class="btn btn-danger-text btn-block hidden">🗑️ Wycofaj tę budowlę z
+          konkursu</button>
         <div id="compression-indicator" class="compression-status hidden">
           <span class="spinner">⚙️</span> Optymalizacja zdjęć w telefonie...
         </div>
@@ -83,8 +93,14 @@
       <!-- SUCCESS SUBMITTED BADGE -->
       <div id="submitted-badge-box" class="submitted-confirmation hidden">
         <span class="check-icon">🎉</span>
-        <h3>Budowla przesłana!</h3>
-        <p>Twoje zdjęcia są bezpiecznie zapisane u prowadzącego. Możesz je zmienić przed startem oceniania!</p>
+        <h3 id="submitted-badge-title">Budowla przesłana!</h3>
+        <p id="submitted-badge-desc">Twoje zdjęcia są zapisane u prowadzącego. Możesz je zmienić przed startem
+          oceniania.</p>
+        <div class="new-build-prompt-box">
+          <p class="new-build-prompt-text">Chcesz zgłosić kolejną budowlę od innej osoby lub swój drugi model z tego
+            telefonu?</p>
+          <button id="btn-prompt-new-build" class="btn btn-primary btn-sm">➕ Zgłoś kolejną (inną) budowlę</button>
+        </div>
       </div>
 
       <!-- ROUND LOCKED ALERT -->
@@ -98,4 +114,5 @@
 
   <script src="/join/join.js"></script>
 </body>
+
 </html>

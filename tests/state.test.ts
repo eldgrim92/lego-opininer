@@ -53,25 +53,39 @@ describe('RoundStateManager', () => {
     expect(state.canAcceptSubmissions()).toBe(true);
   });
 
-  it('saves submissions and enforces photo limit of 2', () => {
+  it('saves submissions and enforces photo limit of 5', () => {
     state.startRound('Build a castle');
 
-    const fakePhoto1 = path.join(testUploadsDir, 'p1.jpg');
-    const fakePhoto2 = path.join(testUploadsDir, 'p2.jpg');
-    const fakePhoto3 = path.join(testUploadsDir, 'p3.jpg');
-    fs.writeFileSync(fakePhoto1, 'img1');
-    fs.writeFileSync(fakePhoto2, 'img2');
-    fs.writeFileSync(fakePhoto3, 'img3');
+    const fakePhotos = [1, 2, 3, 4, 5, 6].map(i => {
+      const p = path.join(testUploadsDir, `p${i}.jpg`);
+      fs.writeFileSync(p, `img${i}`);
+      return p;
+    });
 
-    // 2 photos allowed
-    const record = state.saveSubmission('token-1', 'Alice', [fakePhoto1, fakePhoto2]);
+    // 5 photos allowed
+    const record = state.saveSubmission('token-1', 'Alice', fakePhotos.slice(0, 5));
     expect(record.submitted).toBe(true);
-    expect(record.photoPaths.length).toBe(2);
+    expect(record.photoPaths.length).toBe(5);
 
-    // Over 2 photos throws error
+    // Over 5 photos throws error
     expect(() => {
-      state.saveSubmission('token-1', 'Alice', [fakePhoto1, fakePhoto2, fakePhoto3]);
-    }).toThrow('Maksymalnie 2 zdjęcia dozwolone na uczestnika');
+      state.saveSubmission('token-1', 'Alice', fakePhotos);
+    }).toThrow('Maksymalnie 5 zdjęć dozwolonych na uczestnika');
+  });
+
+  it('allows removing an existing submission before evaluation', () => {
+    state.startRound('Build a castle');
+    const fakePhoto = path.join(testUploadsDir, 'p1.jpg');
+    fs.writeFileSync(fakePhoto, 'img1');
+
+    state.saveSubmission('token-1', 'Alice', [fakePhoto]);
+    expect(state.getParticipant('token-1')?.submitted).toBe(true);
+    expect(fs.existsSync(fakePhoto)).toBe(true);
+
+    const removed = state.removeSubmission('token-1');
+    expect(removed).toBe(true);
+    expect(state.getParticipant('token-1')).toBeUndefined();
+    expect(fs.existsSync(fakePhoto)).toBe(false);
   });
 
   it('idempotently replaces previous photos on resubmission', () => {
@@ -92,6 +106,29 @@ describe('RoundStateManager', () => {
 
     const participant = state.getParticipant('token-1');
     expect(participant?.photoPaths).toEqual([newPhoto]);
+  });
+
+  it('saves multiple different submissions independently without overwriting', () => {
+    state.startRound('Build a castle');
+
+    const photo1 = path.join(testUploadsDir, 'build1.jpg');
+    const photo2 = path.join(testUploadsDir, 'build2.jpg');
+    fs.writeFileSync(photo1, 'img1');
+    fs.writeFileSync(photo2, 'img2');
+
+    // First build submission from device
+    state.saveSubmission('token-device-build-1', 'Alice', [photo1]);
+    expect(state.getParticipantCount()).toBe(1);
+
+    // Second different build submission from same device (using second token)
+    state.saveSubmission('token-device-build-2', 'Bob', [photo2]);
+    expect(state.getParticipantCount()).toBe(2);
+
+    const submissions = state.getSubmissionsForEvaluation();
+    expect(submissions.length).toBe(2);
+    expect(submissions.map(s => s.nickname)).toEqual(['Alice', 'Bob']);
+    expect(fs.existsSync(photo1)).toBe(true);
+    expect(fs.existsSync(photo2)).toBe(true);
   });
 
   it('rejects submissions when not in BUILDING state', () => {

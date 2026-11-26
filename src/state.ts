@@ -123,8 +123,8 @@ export class RoundStateManager {
       throw new Error('Runda nie przyjmuje obecnie zgłoszeń');
     }
 
-    if (newPhotoPaths.length > 2) {
-      throw new Error('Maksymalnie 2 zdjęcia dozwolone na uczestnika');
+    if (newPhotoPaths.length > 5) {
+      throw new Error('Maksymalnie 5 zdjęć dozwolonych na uczestnika');
     }
 
     let record = this.participants.get(clientToken);
@@ -148,6 +148,30 @@ export class RoundStateManager {
     record.photoPaths = [...newPhotoPaths];
     record.submitted = newPhotoPaths.length > 0;
     return record;
+  }
+
+  public removeSubmission(clientToken: string): boolean {
+    if (!this.canAcceptSubmissions()) {
+      throw new Error('Runda nie przyjmuje obecnie modyfikacji zgłoszeń');
+    }
+
+    const record = this.participants.get(clientToken);
+    if (!record) {
+      return false;
+    }
+
+    for (const p of record.photoPaths) {
+      if (fs.existsSync(p)) {
+        try {
+          fs.unlinkSync(p);
+        } catch {
+          // ignore cleanup failures
+        }
+      }
+    }
+
+    this.participants.delete(clientToken);
+    return true;
   }
 
   public getParticipant(clientToken: string): ParticipantRecord | undefined {
