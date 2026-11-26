@@ -18,7 +18,7 @@ export class GeminiEvaluator {
     if (key && key.trim() !== '' && key !== 'your_gemini_api_key_here') {
       this.client = new GoogleGenAI({ apiKey: key });
     }
-    this.modelName = options.modelName || 'gemini-2.0-flash';
+    this.modelName = options.modelName || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
     this.timeoutMs = options.timeoutMs || 25000;
   }
 

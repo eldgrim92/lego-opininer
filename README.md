@@ -10,7 +10,7 @@ A zero-auth, local-network web application for hosting party-style LEGO building
 * **Hub-and-Spoke 10-Foot Display (`/host`)**: The central host machine displays the challenge prompt (with a built-in random challenge generator), auto-generated QR code, live participant submission counters, animated deliberation cards, and a dramatic stage-by-stage results reveal.
 * **Client-Side Image Compression**: Smartphone cameras produce 5–15 MB raw images. The mobile client compresses photos directly in the browser via HTML5 Canvas (max 1600px bounding box, JPEG 0.78), reducing upload sizes by ~95% (~250 KB per photo) to protect home Wi-Fi and keep API payloads fast (<8s response).
 * **Deterministic 4-Phase Lifecycle**: `LOBBY` ➔ `BUILDING` ➔ `EVALUATING` ➔ `SHOWCASE`. Late submissions attempted after evaluation starts are cleanly locked out (HTTP 423).
-* **Multilingual Multimodal AI Judging (Gemini 2.0 Flash)**:
+* **Multilingual Multimodal AI Judging (Gemini 3.8 Flash)**:
   * Compares all creations simultaneously in a single prompt with clear builder identifier tags (`=== Builder: <name> ===`).
   * Delivers energetic praise for every creation, highlighting creative techniques and part choices.
   * Awards every builder a unique, witty superlative title (e.g. *"The Master of Monochromatic Chaos"*, *"Mistrz Konstrukcyjnej Brawury"*).
