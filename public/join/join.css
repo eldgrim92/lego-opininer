@@ -42,10 +42,7 @@ body.join-body {
   gap: 0.5rem;
 }
 
-.logo {
-  font-size: 1.5rem;
-}
-
+.logo { font-size: 1.5rem; }
 .title {
   font-family: 'Fredoka', cursive;
   font-size: 1.25rem;
@@ -154,20 +151,9 @@ body.join-body {
   width: 100%;
 }
 
-.btn-primary {
-  background-color: var(--accent-lego-blue);
-  color: #fff;
-}
-
-.btn-success {
-  background-color: var(--accent-lego-green);
-  color: #fff;
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+.btn-primary { background-color: var(--accent-lego-blue); color: #fff; }
+.btn-success { background-color: var(--accent-lego-green); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* STEP BUILD */
 .prompt-banner {
@@ -406,13 +392,8 @@ body.join-body {
   margin-bottom: 0.5rem;
 }
 
-.hidden-input {
-  display: none;
-}
-
-.hidden {
-  display: none !important;
-}
+.hidden-input { display: none; }
+.hidden { display: none !important; }
 
 .compression-status {
   margin-top: 0.75rem;
@@ -430,12 +411,7 @@ body.join-body {
   text-align: center;
 }
 
-.check-icon,
-.lock-icon {
-  font-size: 2.25rem;
-  display: block;
-  margin-bottom: 0.25rem;
-}
+.check-icon, .lock-icon { font-size: 2.25rem; display: block; margin-bottom: 0.25rem; }
 
 .locked-alert {
   margin-top: 1.25rem;

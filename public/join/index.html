@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pl">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -8,11 +7,8 @@
   <link rel="stylesheet" href="/join/join.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body class="join-body">
   <header class="mobile-header">
     <div class="brand">
@@ -27,7 +23,7 @@
     <section id="step-join" class="mobile-card step-panel active">
       <h2>👋 Dołącz do rywalizacji</h2>
       <p class="instruction">Wpisz swój pseudonim budowniczego, aby połączyć się z konkursem:</p>
-
+      
       <div class="form-group">
         <label for="nickname-input">Twój Pseudonim</label>
         <input type="text" id="nickname-input" placeholder="np. MistrzKlocków99" maxlength="20" autocomplete="nickname">
@@ -42,8 +38,7 @@
       <div id="submissions-bar" class="submissions-bar">
         <div class="submissions-bar-header">
           <span class="submissions-label">Zgłoszenia z tego telefonu:</span>
-          <button id="btn-add-different-build" class="btn-tab-new"
-            title="Zgłoś kolejną budowlę od innej osoby lub inny model">➕ Nowe zgłoszenie</button>
+          <button id="btn-add-different-build" class="btn-tab-new" title="Zgłoś kolejną budowlę od innej osoby lub inny model">➕ Nowe zgłoszenie</button>
         </div>
         <div id="submissions-tabs" class="submissions-tabs">
           <!-- Dynamic build tabs inserted here -->
@@ -81,10 +76,8 @@
 
       <div class="submit-section">
         <button id="btn-submit-build" class="btn btn-success btn-block" disabled>📤 Prześlij tę budowlę</button>
-        <button id="btn-submit-as-new" class="btn btn-primary btn-block hidden">➕ Prześlij jako NOWĄ (osobną)
-          budowlę</button>
-        <button id="btn-delete-submission" class="btn btn-danger-text btn-block hidden">🗑️ Wycofaj tę budowlę z
-          konkursu</button>
+        <button id="btn-submit-as-new" class="btn btn-primary btn-block hidden">➕ Prześlij jako NOWĄ (osobną) budowlę</button>
+        <button id="btn-delete-submission" class="btn btn-danger-text btn-block hidden">🗑️ Wycofaj tę budowlę z konkursu</button>
         <div id="compression-indicator" class="compression-status hidden">
           <span class="spinner">⚙️</span> Optymalizacja zdjęć w telefonie...
         </div>
@@ -94,11 +87,9 @@
       <div id="submitted-badge-box" class="submitted-confirmation hidden">
         <span class="check-icon">🎉</span>
         <h3 id="submitted-badge-title">Budowla przesłana!</h3>
-        <p id="submitted-badge-desc">Twoje zdjęcia są zapisane u prowadzącego. Możesz je zmienić przed startem
-          oceniania.</p>
+        <p id="submitted-badge-desc">Twoje zdjęcia są zapisane u prowadzącego. Możesz je zmienić przed startem oceniania.</p>
         <div class="new-build-prompt-box">
-          <p class="new-build-prompt-text">Chcesz zgłosić kolejną budowlę od innej osoby lub swój drugi model z tego
-            telefonu?</p>
+          <p class="new-build-prompt-text">Chcesz zgłosić kolejną budowlę od innej osoby lub swój drugi model z tego telefonu?</p>
           <button id="btn-prompt-new-build" class="btn btn-primary btn-sm">➕ Zgłoś kolejną (inną) budowlę</button>
         </div>
       </div>
@@ -114,5 +105,4 @@
 
   <script src="/join/join.js"></script>
 </body>
-
 </html>

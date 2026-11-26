@@ -190,7 +190,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ clientToken: newToken, nickname: newNickname })
-    }).catch(() => { });
+    }).catch(() => {});
 
     // Focus input to allow quick rename
     buildNicknameInput.focus();
