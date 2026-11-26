@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lego-Opininer — Master Builder Arena</title>
+  <link rel="stylesheet" href="/host/host.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="host-body">
+  <div class="top-nav">
+    <div class="brand">
+      <span class="brick-logo">🧱</span>
+      <span class="brand-text">Lego-Opininer</span>
+      <span class="stage-badge" id="round-state-badge">LOBBY</span>
+    </div>
+    <div class="nav-controls">
+      <div class="voice-picker">
+        <label for="voice-select">🎙️ Speech Voice:</label>
+        <select id="voice-select"></select>
+      </div>
+      <button id="btn-reset-round" class="btn btn-secondary btn-sm" title="Clear current session">Reset Round</button>
+    </div>
+  </div>
+
+  <div class="wifi-banner" id="wifi-banner">
+    ⚠️ <strong>Local Wi-Fi Notice:</strong> Ensure all builder smartphones are connected to the same local Wi-Fi. Avoid Guest Wi-Fi networks (router AP Isolation blocks phone-to-host connection).
+  </div>
+
+  <main class="host-container">
+    <!-- SECTION 1: LOBBY -->
+    <section id="view-lobby" class="view-panel active">
+      <div class="lobby-grid">
+        <div class="lobby-card challenge-setup">
+          <h2>🎯 Choose Challenge Prompt</h2>
+          <p class="subtitle">Enter a building target or roll the random challenge generator</p>
+          
+          <div class="prompt-input-group">
+            <textarea id="challenge-prompt" rows="3" placeholder="e.g. Build an alien botanical garden or space rover..."></textarea>
+            <div class="prompt-actions">
+              <button id="btn-random-prompt" class="btn btn-outline">🎲 Roll Random Challenge</button>
+              <button id="btn-start-round" class="btn btn-primary btn-lg">▶️ Start Competition!</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lobby-card qr-card">
+          <h2>📱 Connect Smartphones</h2>
+          <p class="subtitle">Scan to join the arena directly — no app or signup needed!</p>
+          <div class="qr-box">
+            <img id="qr-image" alt="Scan to Join" src="">
+            <a id="join-link-text" href="/join" target="_blank" class="join-url-label">Loading join link...</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-card participants-lobby">
+        <div class="card-header-flex">
+          <h2>👥 Connected Builders (<span id="lobby-count">0</span>)</h2>
+          <span class="subtle-hint">Phones will see the prompt as soon as you start!</span>
+        </div>
+        <div id="lobby-participants-list" class="participants-tags">
+          <span class="empty-hint">Waiting for builders to scan the QR code...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BUILDING ACTIVE -->
+    <section id="view-building" class="view-panel">
+      <div class="arena-header">
+        <div class="challenge-spotlight">
+          <span class="mini-label">CURRENT CHALLENGE</span>
+          <h1 id="active-prompt-display">Building in progress...</h1>
+        </div>
+        <div class="header-action">
+          <button id="btn-start-evaluation" class="btn btn-success btn-xl">✨ Start AI Evaluation</button>
+        </div>
+      </div>
+
+      <div class="builders-grid-container">
+        <h2>Submitted Builds Status (<span id="submitted-count">0</span> / <span id="total-builders-count">0</span> ready)</h2>
+        <div id="builders-status-grid" class="builders-cards-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DELIBERATING (GEMINI INFERENCE) -->
+    <section id="view-deliberating" class="view-panel">
+      <div class="deliberating-card">
+        <div class="pulse-brick">🧱</div>
+        <h2>Gemini AI is Deliberating!</h2>
+        <p id="deliberation-status-ticker" class="ticker-text">Analyzing brick clutch power & structural ingenuity...</p>
+        <div class="progress-bar-indeterminate">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <div id="evaluation-error-box" class="error-banner hidden">
+          <p id="evaluation-error-msg">Evaluation failed.</p>
+          <button id="btn-retry-evaluation" class="btn btn-warning">🔄 Retry AI Evaluation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RESULTS READY (AUTOPLAY UNLOCK GATE) -->
+    <section id="view-results-ready" class="view-panel">
+      <div class="ceremony-ready-card">
+        <div class="trophy-icon">🏆</div>
+        <h2>The Master Builders Have Spoken!</h2>
+        <p class="ceremony-summary" id="results-ready-summary">All creations evaluated. The results and accolades are ready to be unveiled.</p>
+        <button id="btn-begin-ceremony" class="btn btn-primary btn-xxl">🎉 Begin Award Ceremony & Announcer</button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SHOWCASE / CEREMONY CAROUSEL -->
+    <section id="view-showcase" class="view-panel">
+      <div class="showcase-container">
+        <div class="showcase-nav">
+          <button id="btn-prev-critique" class="btn btn-secondary btn-sm">◀ Previous</button>
+          <span id="showcase-step-indicator" class="step-indicator">Builder 1 of 4</span>
+          <button id="btn-next-critique" class="btn btn-secondary btn-sm">Next ▶</button>
+          <button id="btn-skip-champion" class="btn btn-outline btn-sm">🏆 Reveal Champion</button>
+        </div>
+
+        <div id="showcase-card" class="showcase-builder-card">
+          <div class="builder-photos-gallery" id="showcase-photos">
+            <!-- Dynamic photos from /uploads/ -->
+          </div>
+          <div class="builder-review-content">
+            <span class="superlative-badge" id="showcase-superlative">Award Title</span>
+            <h1 class="builder-name" id="showcase-nickname">Builder Nickname</h1>
+            <p class="critique-praise" id="showcase-highlights">Creative highlights...</p>
+            
+            <div class="strengths-box">
+              <h3>⭐ Structural Strengths:</h3>
+              <ul id="showcase-strengths"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Champion Stage Overlay (Hidden until final reveal) -->
+        <div id="champion-overlay" class="champion-stage hidden">
+          <div class="confetti-container" id="confetti-zone"></div>
+          <div class="champion-card">
+            <div class="crown">👑</div>
+            <span class="grand-title" id="champion-award-title">GRAND CHAMPION</span>
+            <h1 class="champion-name" id="champion-nickname">Winner Name</h1>
+            <div class="champion-photo-box" id="champion-photo-container"></div>
+            <p class="champion-reason" id="champion-reason">Reason...</p>
+            <div class="ceremony-footer">
+              <button id="btn-showcase-new-round" class="btn btn-primary btn-lg">🔄 Play Another Round</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Speech Subtitles -->
+        <div class="speech-captions-card">
+          <div class="caption-icon">🗣️</div>
+          <p id="speech-caption-text" class="caption-text">Speech engine ready...</p>
+          <div class="speech-controls">
+            <button id="btn-pause-speech" class="btn-icon" title="Pause / Resume">⏸️</button>
+            <button id="btn-replay-speech" class="btn-icon" title="Replay Critique">🔁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/host/host.js"></script>
+</body>
+</html>

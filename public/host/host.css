@@ -1,0 +1,541 @@
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-lego-yellow: #facc15;
+  --accent-lego-red: #ef4444;
+  --accent-lego-blue: #3b82f6;
+  --accent-lego-green: #10b981;
+  --border-subtle: #334155;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.host-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP NAV */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background-color: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brick-logo {
+  font-size: 2rem;
+}
+
+.brand-text {
+  font-family: 'Fredoka', cursive;
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-lego-yellow), #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stage-badge {
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.badge-lobby { background-color: #3b82f6; color: #fff; }
+.badge-building { background-color: #f59e0b; color: #000; }
+.badge-evaluating { background-color: #8b5cf6; color: #fff; }
+.badge-results_ready { background-color: #10b981; color: #fff; }
+.badge-showcase { background-color: #ec4899; color: #fff; }
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.voice-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.voice-picker select {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.wifi-banner {
+  background-color: #1e1b4b;
+  color: #c7d2fe;
+  border-bottom: 1px solid #4338ca;
+  padding: 0.6rem 2.5rem;
+  font-size: 0.9rem;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn-primary { background-color: var(--accent-lego-blue); color: #fff; }
+.btn-secondary { background-color: var(--border-subtle); color: var(--text-primary); }
+.btn-success { background-color: var(--accent-lego-green); color: #fff; }
+.btn-warning { background-color: #f59e0b; color: #000; }
+.btn-outline { background-color: transparent; border: 1px solid var(--accent-lego-yellow); color: var(--accent-lego-yellow); }
+
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+.btn-lg { padding: 0.75rem 1.5rem; font-size: 1.1rem; }
+.btn-xl { padding: 1rem 2rem; font-size: 1.35rem; }
+.btn-xxl { padding: 1.25rem 2.75rem; font-size: 1.6rem; border-radius: 12px; }
+
+/* CONTAINER & PANELS */
+.host-container {
+  flex: 1;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.view-panel {
+  display: none;
+  flex: 1;
+  width: 100%;
+}
+
+.view-panel.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LOBBY VIEW */
+.lobby-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.lobby-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.lobby-card h2 {
+  font-family: 'Fredoka', cursive;
+  font-size: 1.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.prompt-input-group textarea {
+  width: 100%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 1.15rem;
+  font-family: inherit;
+  resize: none;
+  margin-bottom: 1.25rem;
+}
+
+.prompt-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.qr-card {
+  text-align: center;
+}
+
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.qr-box img {
+  width: 220px;
+  height: 220px;
+  border-radius: 12px;
+  background-color: #fff;
+  padding: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.join-url-label {
+  color: var(--accent-lego-yellow);
+  font-family: monospace;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.participants-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 60px;
+}
+
+.participant-tag {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--accent-lego-blue);
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* BUILDING ACTIVE */
+.arena-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.75rem 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.mini-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-lego-yellow);
+  letter-spacing: 1px;
+}
+
+.challenge-spotlight h1 {
+  font-family: 'Fredoka', cursive;
+  font-size: 2.25rem;
+  color: #fff;
+}
+
+.builders-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.builder-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card-submitted {
+  border-color: var(--accent-lego-green);
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.card-status {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* DELIBERATION VIEW */
+.deliberating-card, .ceremony-ready-card {
+  margin: auto;
+  text-align: center;
+  max-width: 650px;
+  padding: 3.5rem 2.5rem;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.pulse-brick, .trophy-icon {
+  font-size: 5rem;
+  margin-bottom: 1.5rem;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.deliberating-card h2, .ceremony-ready-card h2 {
+  font-family: 'Fredoka', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.ticker-text, .ceremony-summary {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.progress-bar-indeterminate {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-primary);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-lego-blue), var(--accent-lego-yellow));
+  border-radius: 4px;
+  position: absolute;
+  animation: indeterminate 1.6s infinite ease-in-out;
+}
+
+@keyframes indeterminate {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+.error-banner {
+  margin-top: 2rem;
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--accent-lego-red);
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+.hidden { display: none !important; }
+
+/* SHOWCASE / CEREMONY */
+.showcase-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+}
+
+.showcase-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.step-indicator {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--accent-lego-yellow);
+}
+
+.showcase-builder-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  flex: 1;
+}
+
+.builder-photos-gallery {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.builder-photos-gallery img {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.superlative-badge {
+  display: inline-block;
+  background-color: var(--accent-lego-yellow);
+  color: #000;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.builder-name {
+  font-family: 'Fredoka', cursive;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.critique-praise {
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.strengths-box {
+  background-color: rgba(255,255,255,0.03);
+  border-left: 4px solid var(--accent-lego-blue);
+  padding: 1.25rem;
+  border-radius: 6px;
+}
+
+.strengths-box h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.strengths-box ul {
+  padding-left: 1.25rem;
+  line-height: 1.5;
+}
+
+/* CAPTIONS BAR */
+.speech-captions-card {
+  margin-top: 1.5rem;
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 2px solid var(--accent-lego-yellow);
+  border-radius: 12px;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.caption-icon { font-size: 1.8rem; }
+.caption-text { font-size: 1.25rem; font-weight: 500; color: #fff; flex: 1; }
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* CHAMPION STAGE */
+.champion-stage {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(15, 23, 42, 0.96);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.champion-card {
+  text-align: center;
+  max-width: 700px;
+  padding: 3rem;
+  background-color: var(--bg-card);
+  border: 4px solid var(--accent-lego-yellow);
+  border-radius: 24px;
+  box-shadow: 0 0 60px rgba(250, 204, 21, 0.35);
+}
+
+.crown { font-size: 4.5rem; margin-bottom: 0.5rem; }
+.grand-title { color: var(--accent-lego-yellow); font-weight: 800; font-size: 1.3rem; letter-spacing: 2px; }
+.champion-name { font-family: 'Fredoka', cursive; font-size: 3.5rem; margin: 0.5rem 0 1rem; color: #fff; }
+.champion-reason { font-size: 1.35rem; line-height: 1.6; color: #f1f5f9; margin-bottom: 2rem; }
+
+.confetti-container {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 12px;
+  height: 20px;
+  opacity: 0.9;
+  animation: confetti-fall 3.5s linear infinite;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(800px) rotate(720deg); opacity: 0; }
+}
